@@ -1,0 +1,3 @@
+import superjson from "superjson"; import { z } from "zod";
+export const schema=z.object({ownerToken:z.string().regex(/^[a-f0-9]{64}$/)});export type InputType=z.infer<typeof schema>;export type OutputType={checks:{id:string;message:string;risk:"low"|"medium"|"high";category:string;summary:string;flags:string[];nextSteps:string[];createdAt:string}[]};
+export const getSavedChecks=async(body:InputType,init?:RequestInit):Promise<OutputType>=>{const v=schema.parse(body);const r=await fetch("/_api/saved-checks",{method:"GET",headers:{"X-TrustLens-Owner":v.ownerToken,...(init?.headers??{})},...init});if(!r.ok)throw new Error("Could not load saved checks.");return superjson.parse<OutputType>(await r.text());};

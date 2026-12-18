@@ -1,0 +1,3 @@
+import superjson from "superjson";import {z} from "zod";
+export const schema=z.object({ownerToken:z.string().regex(/^[a-f0-9]{64}$/),id:z.string().min(1).max(100).optional()});export type InputType=z.infer<typeof schema>;export type OutputType={deleted:boolean};
+export const deleteSavedChecks=async(body:InputType,init?:RequestInit):Promise<OutputType>=>{const v=schema.parse(body);const r=await fetch("/_api/delete-saved-checks",{method:"POST",body:superjson.stringify(v),...init,headers:{"Content-Type":"application/json",...(init?.headers??{})}});if(!r.ok)throw new Error("Could not delete saved checks.");return superjson.parse<OutputType>(await r.text());};

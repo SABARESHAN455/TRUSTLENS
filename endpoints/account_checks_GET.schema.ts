@@ -1,0 +1,3 @@
+import superjson from "superjson";import {z} from "zod";
+export const schema=z.object({});export type InputType=z.infer<typeof schema>;export type OutputType={checks:{id:string;message:string;risk:"low"|"medium"|"high";category:string;summary:string;flags:string[];nextSteps:string[];createdAt:string}[]};
+export const getAccountChecks=async(init?:RequestInit):Promise<OutputType>=>{const r=await fetch("/_api/account-checks",{method:"GET",...init});if(!r.ok)throw new Error(r.status===401?"Sign in to view account history.":"Could not load account checks.");return superjson.parse<OutputType>(await r.text());};
